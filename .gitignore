@@ -4,7 +4,7 @@
 !.env.example
 
 # Runtime data (WhatsApp sessions = login credentials, received media)
-sessions/
-media/
+/sessions/
+/media/
 
 *.log
