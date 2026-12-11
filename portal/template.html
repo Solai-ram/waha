@@ -2982,7 +2982,13 @@
   <script>
     const DEFAULT_WAHA_API_KEY = '__WAHA_API_KEY__';
 
+    // Filled in at container start by deploy/portal-inject-config.sh (PORTAL_WAHA_URL).
+    const PORTAL_WAHA_URL = '__PORTAL_WAHA_URL__';
+
     function getWahaBaseUrl() {
+      if (PORTAL_WAHA_URL && !PORTAL_WAHA_URL.startsWith('__')) {
+        return PORTAL_WAHA_URL.replace(/\/+$/, '');
+      }
       if (window.location.hostname.includes('instabox.tech')) {
         return window.location.origin.replace(/^https?:\/\/4001-/, 'https://3001-');
       }
