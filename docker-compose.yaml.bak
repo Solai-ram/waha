@@ -1,0 +1,29 @@
+services:
+  waha:
+    container_name: waha
+    restart: always
+    image: devlikeapro/waha:latest
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "10"
+    ports:
+      - "0.0.0.0:3001:3000/tcp"
+    volumes:
+      - "./sessions:/app/.sessions"
+      - "./media:/app/.media"
+    env_file:
+      - .env
+
+  portal:
+    container_name: waha-portal
+    restart: always
+    image: nginx:alpine
+    ports:
+      - "0.0.0.0:4001:80/tcp"
+    volumes:
+      - "./portal:/usr/share/nginx/html:ro"

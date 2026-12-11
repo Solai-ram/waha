@@ -1,0 +1,15 @@
+import { WAMessageReaction } from '@waha/structures/responses.dto';
+import { GroupV2LeaveEvent, GroupV2ParticipantsJoinRequestEvent, GroupV2ParticipantsEvent, GroupV2UpdateEvent } from '@waha/structures/groups.events.dto';
+import { MeInfo } from '@waha/structures/sessions.dto';
+import { LabelChatAssociation } from '@waha/structures/labels.dto';
+import { WAHAChatPresences } from '@waha/structures/presence.dto';
+import { WppParticipantEvent, WppPresenceEvent, WppReactionEvent, WppUpdateLabelEvent } from '@waha/core/engines/wpp/WppTypes';
+export declare function WppPresenceToPresence(data: WppPresenceEvent): WAHAChatPresences;
+export declare function WppParticipantsToGroupV2Participants(data: WppParticipantEvent): GroupV2ParticipantsEvent | null;
+export declare function WppParticipantsIsMyJoin(data: WppParticipantEvent, me: MeInfo | null | undefined): boolean;
+export declare function WppParticipantsIsMyLeave(data: WppParticipantEvent, me: MeInfo | null | undefined): boolean;
+export declare function WppParticipantsToGroupV2Leave(data: WppParticipantEvent): GroupV2LeaveEvent;
+export declare function WppReactionToMessageReaction(data: WppReactionEvent): WAMessageReaction;
+export declare function WppGp2ToGroupV2Update(msg: any): GroupV2UpdateEvent;
+export declare function WppGp2ToGroupV2ParticipantsJoinRequest(msg: any): GroupV2ParticipantsJoinRequestEvent | null;
+export declare function WppUpdateLabelToAssociations(data: WppUpdateLabelEvent): LabelChatAssociation[];

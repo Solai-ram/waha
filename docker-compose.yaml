@@ -1,0 +1,47 @@
+services:
+  redis:
+    container_name: waha-redis
+    restart: always
+    image: redis:alpine
+    command: redis-server --save "" --appendonly no
+    ports:
+      - "127.0.0.1:6379:6379"
+
+  waha:
+    container_name: waha
+    restart: always
+    image: devlikeapro/waha:latest
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "10"
+    ports:
+      - "0.0.0.0:3001:3000/tcp"
+    volumes:
+      - "./sessions:/app/.sessions"
+      - "./media:/app/.media"
+      - "./dist:/app/dist"
+      - "./patches/Client.js:/app/node_modules/whatsapp-web.js/src/Client.js:ro"
+    env_file:
+      - .env
+    environment:
+      - VAATI_ENABLED=true
+      - VAATI_API_KEY=${VAATI_API_KEY}
+      - VAATI_REDIS_URL=redis://redis:6379
+      - REDIS_URL=redis://redis:6379
+      - VAATI_SQLITE_PATH=/app/.sessions/vaati.sqlite
+    depends_on:
+      - redis
+
+  portal:
+    container_name: waha-portal
+    restart: always
+    image: nginx:alpine
+    ports:
+      - "0.0.0.0:4001:80/tcp"
+    volumes:
+      - "./portal:/usr/share/nginx/html:ro"
